@@ -1,0 +1,14 @@
+spring:
+  kafka:
+    consumer:
+      bootstrap-servers: localhost:9092,localhost:9094,localhost:9096
+      group-id: product-created-events
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
+        spring.json.trusted.packages: "*"
+        # ADD THIS LINE:
+        spring.json.type.mapping: "com.appsdeveloperblog.ws.products.dto.ProductCreatedEvent:com.example.EmailNotificationService.dto.ProductCreatedEvent"
+server:
+  port: 0
